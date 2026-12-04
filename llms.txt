@@ -1,0 +1,25 @@
+# Moeez Ul Islam
+
+Moeez Ul Islam is an AI/ML Engineer based in Kharian, Pakistan. He builds LLM applications, Retrieval-Augmented Generation systems, agentic AI workflows, machine learning models and full-stack web applications.
+
+## Core skills
+
+- Python, TypeScript, FastAPI, Django, Next.js, React and REST APIs
+- LangChain, LangGraph, MCP, RAG, FAISS and Hugging Face embeddings
+- Machine learning with scikit-learn, XGBoost, SHAP, TensorFlow and PyTorch
+- AI automation with n8n, Make.com, Zapier, Vapi, Retell and ElevenLabs
+- PostgreSQL, Docker, Git and GitHub
+
+## Case studies
+
+- LeadToClient: AI sales system for medical clinics built with Next.js, TypeScript, Neon PostgreSQL, Neon Auth and row-level security. Evidence-based lead research, ideal-customer-profile scoring, deduplication, reply classification and human-approved outreach. Live dashboard at https://moeez-ul-islam.github.io/leadtoclient/dashboard/
+- Credit Risk ML System: XGBoost loan default model on 32,581 loans with ROC-AUC 0.949 and F1 0.824, SHAP explanations and a FastAPI prediction API packaged in Docker.
+- Resume Bot: LangChain and LangGraph RAG chatbot over his CV using FAISS retrieval. Answered 7 of 7 test questions on first retrieval and returns "This is not in the CV." for unsupported questions.
+- Consilium: Django and PostgreSQL career guidance platform with OCR marksheet processing, a 30-question psychometric test, a weighted scoring engine and 169 automated tests.
+
+## Links
+
+- Portfolio: https://moeez-ul-islam.github.io/moeez-portfolio/
+- GitHub: https://github.com/Moeez-Ul-Islam
+- LinkedIn: https://www.linkedin.com/in/moeez-ul-islam-91548a340
+- Email: moeezulislam5656@gmail.com
