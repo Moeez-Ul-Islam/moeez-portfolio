@@ -22,6 +22,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Moeez Ul Islam","jobTitle":"AI/ML Engineer","url":"https://moeez-ul-islam.github.io/moeez-portfolio/","email":"moeezulislam5656@gmail.com","sameAs":["https://github.com/Moeez-Ul-Islam","https://www.linkedin.com/in/moeez-ul-islam-91548a340"],"knowsAbout":["Machine Learning","LLM Applications","Retrieval-Augmented Generation","Agentic AI","LangChain","LangGraph","FastAPI","Python"]}
 </script>
+<script>document.documentElement.classList.add("js");</script>
 <style>
 :root{
   --bg:#f7f6f2; --surface:#fffefa; --ink:#161613; --muted:#67655c; --faint:#9a978c;
@@ -100,8 +101,8 @@ h1 .serif{color:var(--accent);letter-spacing:-.01em}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* ---------- Sections ---------- */
-section{padding:120px 0 30px}
-.sec-head{max-width:760px;margin-bottom:70px}
+section{padding:88px 0;scroll-margin-top:76px}
+.sec-head{max-width:760px;margin-bottom:56px}
 .sec-label{display:flex;align-items:center;gap:14px;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
 .sec-label::after{content:"";height:1px;flex:0 0 56px;background:var(--accent);opacity:.5}
 h2{margin-top:20px;font-size:clamp(2.1rem,4.6vw,3.4rem);font-weight:600;letter-spacing:-.03em;line-height:1.1}
@@ -153,9 +154,44 @@ h2 .serif{color:var(--accent)}
   .case-grid{grid-template-columns:1fr;gap:40px}
   .case-side{position:static}
   .results{grid-template-columns:1fr 1fr}
-  section{padding-top:84px}
+  section{padding:68px 0}
 }
 @media(max-width:520px){.results{grid-template-columns:1fr}.pipe-row{flex-direction:column;gap:2px}.pipe-row span{text-align:left}}
+
+
+/* ---------- Project accordion (collapsed by default with JS) ---------- */
+.case{padding:0}
+.case:last-child{border-bottom:1px solid var(--line)}
+.case-head{margin:0}
+.case-toggle{display:grid;grid-template-columns:130px 1fr auto 44px;align-items:center;gap:28px;width:100%;padding:32px 4px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.case-toggle .case-num{margin:0}
+.case-toggle-main{display:block;min-width:0}
+.case-title{display:block;font-size:clamp(1.55rem,3vw,2.15rem);font-weight:600;letter-spacing:-.03em;line-height:1.12;transition:color .25s,transform .35s var(--ease)}
+.case-outcome{display:block;margin-top:7px;color:var(--muted);font-size:.98rem;font-weight:400;line-height:1.5}
+.case-meta{color:var(--muted);font-size:.88rem;font-weight:500;text-align:right;white-space:nowrap}
+.case-meta b{color:var(--accent);font-weight:600}
+.case-icon{display:grid;place-items:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--surface);font-size:1.25rem;font-weight:400;line-height:1;transition:transform .4s var(--ease),background .25s,color .25s,border-color .25s}
+.case-toggle:hover .case-title{color:var(--accent);transform:translateX(4px)}
+.case-toggle:hover .case-icon{border-color:var(--accent);color:var(--accent)}
+.case.open .case-icon{transform:rotate(45deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.js .case-panel{display:none;overflow:hidden}
+.case-panel-inner{padding:14px 0 74px}
+.case-side .case-num{display:none}
+.case-side .case-tag{margin-top:4px}
+.more-toggle{display:inline-flex;align-items:center;gap:12px;margin-top:4px;padding:13px 24px;border:1px solid var(--line);border-radius:100px;background:var(--surface);color:var(--ink);font:inherit;font-size:.95rem;font-weight:500;cursor:pointer;transition:border-color .25s,color .25s,transform .25s var(--ease)}
+.more-toggle:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
+.more-toggle .case-icon{width:30px;height:30px;font-size:1rem}
+.more-toggle[aria-expanded="true"] .case-icon{transform:rotate(45deg);background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.js .more-grid{display:none;overflow:hidden;margin-top:28px}
+.more-grid.open{display:grid}
+@media(max-width:900px){
+  .case-toggle{grid-template-columns:1fr 44px;gap:8px 18px;padding:28px 2px}
+  .case-toggle .case-num{grid-column:1}
+  .case-toggle-main{grid-column:1}
+  .case-meta{grid-column:1;text-align:left;white-space:normal}
+  .case-icon{grid-column:2;grid-row:1/4}
+  .case-panel-inner{padding-bottom:56px}
+}
 
 /* ---------- More projects ---------- */
 .more-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -182,7 +218,7 @@ h2 .serif{color:var(--accent)}
 @media(max-width:760px){.row{grid-template-columns:1fr;gap:12px}}
 
 /* ---------- Contact / footer ---------- */
-.contact{padding:140px 0 110px;text-align:left}
+.contact{padding:130px 0 110px;text-align:left}
 .contact h2{font-size:clamp(2.6rem,6.4vw,5rem);max-width:900px}
 .contact p{color:var(--muted);font-size:1.08rem;margin-top:24px;max-width:600px}
 .contact-links{display:flex;flex-wrap:wrap;gap:18px 38px;margin-top:48px;font-size:1.02rem}
@@ -207,6 +243,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
       <a href="#more">Projects</a>
       <a href="#skills">Skills</a>
       <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
     </div>
     <a class="navcta" href="#contact">Contact</a>
   </div>
@@ -246,20 +283,26 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
   </div>
 
   <!-- ================= CASE STUDIES ================= -->
-  <section id="work">
+  <section id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="sec-label">Selected Work</div>
-        <h2>Four projects, <span class="serif">four case studies.</span></h2>
-        <p>Every main project gets its own section with the problem, the approach, the architecture, the proof and the honest limitations. No invented users, no inflated numbers.</p>
+        <h2 id="work-title">Four projects, <span class="serif">four case studies.</span></h2>
+        <p>Select a project to expand its case study with the problem, the approach, the architecture, the proof and the honest limitations. No invented users, no inflated numbers.</p>
       </div>
 
       <!-- 01 LeadToClient -->
-      <article class="case">
+      <article class="case" id="leadtoclient">
+        <h3 class="case-head"><button class="case-toggle" id="leadtoclient-toggle" type="button" aria-expanded="false" aria-controls="leadtoclient-panel">
+            <span class="case-num">Case Study 01</span>
+            <span class="case-toggle-main"><span class="case-title">LeadToClient</span><span class="case-outcome">Evidence-based clinic outreach with human approval before anything is sent.</span></span>
+            <span class="case-meta">Next.js · TypeScript<br><b>Live · 7/7 tests</b></span>
+            <span class="case-icon" aria-hidden="true">+</span>
+          </button></h3>
+        <div class="case-panel" id="leadtoclient-panel" role="region" aria-labelledby="leadtoclient-toggle"><div class="case-panel-inner">
         <div class="case-grid">
           <div class="case-side" data-reveal>
             <div class="case-num">Case Study 01</div>
-            <h3>LeadToClient</h3>
             <p class="case-tag">AI sales system for medical clinics · Live dashboard</p>
             <div class="tech"><span>Next.js</span><span>TypeScript</span><span>Neon PostgreSQL</span><span>Neon Auth</span><span>Row-Level Security</span></div>
             <div class="case-links">
@@ -298,14 +341,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
             </div>
           </div>
         </div>
+      </div></div>
       </article>
 
       <!-- 02 Credit Risk -->
-      <article class="case">
+      <article class="case" id="credit-risk">
+        <h3 class="case-head"><button class="case-toggle" id="credit-risk-toggle" type="button" aria-expanded="false" aria-controls="credit-risk-panel">
+            <span class="case-num">Case Study 02</span>
+            <span class="case-toggle-main"><span class="case-title">Credit Risk ML System</span><span class="case-outcome">Explainable loan default prediction, benchmarked honestly and served through an API.</span></span>
+            <span class="case-meta">XGBoost · FastAPI · Docker<br><b>0.949 ROC-AUC</b></span>
+            <span class="case-icon" aria-hidden="true">+</span>
+          </button></h3>
+        <div class="case-panel" id="credit-risk-panel" role="region" aria-labelledby="credit-risk-toggle"><div class="case-panel-inner">
         <div class="case-grid">
           <div class="case-side" data-reveal>
             <div class="case-num">Case Study 02</div>
-            <h3>Credit Risk ML System</h3>
             <p class="case-tag">Loan default prediction with explainable AI</p>
             <div class="tech"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>SHAP</span><span>FastAPI</span><span>Docker</span></div>
             <div class="case-links">
@@ -346,14 +396,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
             </div>
           </div>
         </div>
+      </div></div>
       </article>
 
       <!-- 03 Resume Bot -->
-      <article class="case">
+      <article class="case" id="resume-bot">
+        <h3 class="case-head"><button class="case-toggle" id="resume-bot-toggle" type="button" aria-expanded="false" aria-controls="resume-bot-panel">
+            <span class="case-num">Case Study 03</span>
+            <span class="case-toggle-main"><span class="case-title">Resume Bot</span><span class="case-outcome">A CV-grounded RAG chatbot that refuses to invent experience.</span></span>
+            <span class="case-meta">LangChain · LangGraph · FAISS<br><b>7/7 first retrieval</b></span>
+            <span class="case-icon" aria-hidden="true">+</span>
+          </button></h3>
+        <div class="case-panel" id="resume-bot-panel" role="region" aria-labelledby="resume-bot-toggle"><div class="case-panel-inner">
         <div class="case-grid">
           <div class="case-side" data-reveal>
             <div class="case-num">Case Study 03</div>
-            <h3>Resume Bot</h3>
             <p class="case-tag">RAG chatbot that answers from my CV, and only my CV</p>
             <div class="tech"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>Groq</span><span>Hugging Face</span><span>FAISS</span><span>Streamlit</span></div>
           </div>
@@ -387,14 +444,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
             </div>
           </div>
         </div>
+      </div></div>
       </article>
 
       <!-- 04 Consilium -->
-      <article class="case">
+      <article class="case" id="consilium">
+        <h3 class="case-head"><button class="case-toggle" id="consilium-toggle" type="button" aria-expanded="false" aria-controls="consilium-panel">
+            <span class="case-num">Case Study 04</span>
+            <span class="case-toggle-main"><span class="case-title">Consilium</span><span class="case-outcome">Career guidance for Intermediate students from marks, OCR and psychometric scoring.</span></span>
+            <span class="case-meta">Django · PostgreSQL · OCR<br><b>169 tests passing</b></span>
+            <span class="case-icon" aria-hidden="true">+</span>
+          </button></h3>
+        <div class="case-panel" id="consilium-panel" role="region" aria-labelledby="consilium-toggle"><div class="case-panel-inner">
         <div class="case-grid">
           <div class="case-side" data-reveal>
             <div class="case-num">Case Study 04</div>
-            <h3>Consilium</h3>
             <p class="case-tag">Smart Career Advisor · Final year project, viva passed</p>
             <div class="tech"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>JavaScript</span><span>OCR</span></div>
             <div class="case-links">
@@ -439,19 +503,21 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
             </div>
           </div>
         </div>
+      </div></div>
       </article>
     </div>
   </section>
 
   <!-- ================= MORE PROJECTS ================= -->
-  <section id="more">
+  <section id="more" aria-labelledby="more-title">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="sec-label">More Projects</div>
-        <h2>Demos, tools <span class="serif">and experiments.</span></h2>
+        <h2 id="more-title">Demos, tools <span class="serif">and experiments.</span></h2>
         <p>Smaller builds and concept demos, labelled honestly. A demo is a demo until a business says yes.</p>
       </div>
-      <div class="more-grid">
+      <button class="more-toggle" id="more-toggle" type="button" aria-expanded="false" aria-controls="more-grid">Show 5 more projects <span class="case-icon" aria-hidden="true">+</span></button>
+      <div class="more-grid" id="more-grid" role="region" aria-labelledby="more-toggle">
         <article class="proj" data-reveal>
           <span class="chip">Concept Demo</span>
           <h3>Ava · AI Voice Receptionist</h3>
@@ -489,11 +555,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
   </section>
 
   <!-- ================= SKILLS ================= -->
-  <section id="skills">
+  <section id="skills" aria-labelledby="skills-title">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="sec-label">Skills</div>
-        <h2>The stack behind <span class="serif">the case studies.</span></h2>
+        <h2 id="skills-title">The stack behind <span class="serif">the case studies.</span></h2>
         <p>Tools I have actually shipped with across the projects above, grouped the way I use them.</p>
       </div>
       <div class="rows">
@@ -507,11 +573,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
   </section>
 
   <!-- ================= EXPERIENCE ================= -->
-  <section id="experience">
+  <section id="experience" aria-labelledby="experience-title">
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="sec-label">Experience</div>
-        <h2>Where I <span class="serif">have worked.</span></h2>
+        <h2 id="experience-title">Where I <span class="serif">have worked.</span></h2>
       </div>
       <div class="rows">
         <div class="row" data-reveal>
@@ -522,6 +588,19 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
           <div><h3>Freelance AI Automation Specialist</h3><p class="when">Dec 2025 – Present</p></div>
           <p><strong>Self-employed · Remote.</strong> AI voice agents, n8n automation workflows and business websites for clients in the USA and Middle East, sold and delivered solo.</p>
         </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ================= EDUCATION ================= -->
+  <section id="education" aria-labelledby="education-title">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div class="sec-label">Education</div>
+        <h2 id="education-title">Academic <span class="serif">background.</span></h2>
+      </div>
+      <div class="rows">
         <div class="row" data-reveal>
           <div><h3>BS Information Technology</h3><p class="when">2022 – 2026</p></div>
           <p><strong>University of the Punjab.</strong> Final year project Consilium, a Django career-guidance platform with OCR and 169 automated tests. Viva passed in October 2026.</p>
@@ -531,10 +610,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
   </section>
 
   <!-- ================= CONTACT ================= -->
-  <section class="contact" id="contact">
+  <section class="contact" id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <div class="sec-label" data-reveal>Contact</div>
-      <h2 data-reveal style="margin-top:22px">Let us build <span class="serif">something that ships.</span></h2>
+      <h2 id="contact-title" data-reveal style="margin-top:22px">Let us build <span class="serif">something that ships.</span></h2>
       <p data-reveal>Open to AI/ML Engineer, Agentic AI and AI Automation roles, remote or in Islamabad, Rawalpindi and Mirpur. The fastest way to reach me is email or WhatsApp.</p>
       <div class="contact-links" data-reveal>
         <a class="link-u" href="mailto:moeezulislam5656@gmail.com">moeezulislam5656@gmail.com</a>
@@ -553,6 +632,89 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
   </div>
 </footer>
 
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function animatePanel(panel, open, done){
+    if (reduced) {
+      panel.style.display = open ? "block" : "none";
+      panel.style.height = "";
+      if (done) done();
+      return;
+    }
+    panel.style.display = "block";
+    panel.style.overflow = "hidden";
+    var start = open ? 0 : panel.scrollHeight;
+    var end = open ? panel.scrollHeight : 0;
+    panel.style.height = start + "px";
+    void panel.offsetHeight;
+    panel.style.transition = "height .55s cubic-bezier(.22,1,.36,1)";
+    panel.style.height = end + "px";
+    var finished = false;
+    function finish(){
+      if (finished) return;
+      finished = true;
+      panel.style.transition = "";
+      panel.style.height = "";
+      panel.style.overflow = "";
+      panel.style.display = open ? "block" : "none";
+      if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+      if (done) done();
+    }
+    panel.addEventListener("transitionend", finish, {once:true});
+    setTimeout(finish, 650);
+  }
+  var cases = Array.prototype.slice.call(document.querySelectorAll(".case"));
+  function setCase(caseEl, open){
+    var btn = caseEl.querySelector(".case-toggle");
+    var panel = caseEl.querySelector(".case-panel");
+    if (!btn || !panel) return;
+    var isOpen = caseEl.classList.contains("open");
+    if (open === isOpen) return;
+    caseEl.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    animatePanel(panel, open);
+  }
+  cases.forEach(function(caseEl){
+    var btn = caseEl.querySelector(".case-toggle");
+    if (!btn) return;
+    btn.addEventListener("click", function(){
+      var willOpen = !caseEl.classList.contains("open");
+      cases.forEach(function(other){ if (other !== caseEl) setCase(other, false); });
+      setCase(caseEl, willOpen);
+      if (willOpen && history.replaceState) history.replaceState(null, "", "#" + caseEl.id);
+    });
+  });
+  function openFromHash(){
+    var id = (location.hash || "").slice(1);
+    var target = id && document.getElementById(id);
+    if (target && target.classList.contains("case")) {
+      cases.forEach(function(other){ if (other !== target) setCase(other, false); });
+      setCase(target, true);
+      setTimeout(function(){ target.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"}); }, 60);
+    }
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
+
+  var moreBtn = document.getElementById("more-toggle");
+  var moreGrid = document.getElementById("more-grid");
+  if (moreBtn && moreGrid) {
+    moreBtn.addEventListener("click", function(){
+      var open = moreBtn.getAttribute("aria-expanded") !== "true";
+      moreBtn.setAttribute("aria-expanded", open ? "true" : "false");
+      moreBtn.firstChild.textContent = open ? "Hide more projects " : "Show 5 more projects ";
+      moreGrid.classList.toggle("open", open);
+      animatePanel(moreGrid, open, function(){
+        moreGrid.style.display = open ? "grid" : "none";
+      });
+      if (!open) moreGrid.style.display = "grid";
+    });
+  }
+})();
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
 <script>
