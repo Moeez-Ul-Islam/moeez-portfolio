@@ -1,6 +1,6 @@
 # Moeez Ul Islam
 
-Moeez Ul Islam is an AI/ML Engineer based in Kharian, Pakistan. He builds LLM applications, Retrieval-Augmented Generation systems, agentic AI workflows, machine learning models and full-stack web applications.
+Moeez Ul Islam is an AI/ML Engineer. He builds LLM applications, Retrieval-Augmented Generation systems, agentic AI workflows, machine learning models and full-stack web applications.
 
 ## Core skills
 
