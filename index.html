@@ -10,7 +10,7 @@
 <link rel="canonical" href="https://moeez-ul-islam.github.io/moeez-portfolio/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Moeez Ul Islam | AI/ML Engineer, Agentic AI and LLM Applications">
-<meta property="og:description" content="AI systems that actually ship. LeadToClient, Credit Risk ML, Resume Bot RAG and Consilium case studies with real metrics.">
+<meta property="og:description" content="AI systems that actually ship. LeadToClient, AI Operations Control Plane, Credit Risk ML, Resume Bot RAG and Consilium case studies with real metrics.">
 <meta property="og:url" content="https://moeez-ul-islam.github.io/moeez-portfolio/">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Moeez Ul Islam | AI/ML Engineer">
@@ -287,7 +287,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
     <div class="wrap">
       <div class="sec-head" data-reveal>
         <div class="sec-label">Selected Work</div>
-        <h2 id="work-title">Four projects, <span class="serif">four case studies.</span></h2>
+        <h2 id="work-title">Five projects, <span class="serif">five case studies.</span></h2>
         <p>Select a project to expand its case study with the problem, the approach, the architecture, the proof and the honest limitations. No invented users, no inflated numbers.</p>
       </div>
 
@@ -344,10 +344,59 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
       </div></div>
       </article>
 
-      <!-- 02 Credit Risk -->
+      <!-- 02 AI Operations Control Plane -->
+      <article class="case" id="ai-operations-control-plane">
+        <h3 class="case-head"><button class="case-toggle" id="ai-operations-control-plane-toggle" type="button" aria-expanded="false" aria-controls="ai-operations-control-plane-panel">
+            <span class="case-num">Case Study 02</span>
+            <span class="case-toggle-main"><span class="case-title">AI Operations Control Plane</span><span class="case-outcome">A multi-agent n8n system with verifier gates, human approval and fail-closed error handling.</span></span>
+            <span class="case-meta">n8n · Groq · Webhooks<br><b>89/89 checks · Live connected</b></span>
+            <span class="case-icon" aria-hidden="true">+</span>
+          </button></h3>
+        <div class="case-panel" id="ai-operations-control-plane-panel" role="region" aria-labelledby="ai-operations-control-plane-toggle"><div class="case-panel-inner">
+        <div class="case-grid">
+          <div class="case-side" data-reveal>
+            <div class="case-num">Case Study 02</div>
+            <p class="case-tag">Multi-agent operations workflow · Live dashboard connection</p>
+            <div class="tech"><span>n8n</span><span>Groq LLM</span><span>JavaScript</span><span>Webhooks</span><span>Human Approval</span><span>Error Handling</span><span>State Machine</span></div>
+          </div>
+          <div class="case-body" data-reveal>
+            <h4>The problem</h4>
+            <p>Multi-agent automation can fail in expensive ways. Bad input, duplicate tasks, prompt injection, weak drafts and repeated execution can turn a helpful workflow into an unsafe one.</p>
+            <h4>Approach and architecture</h4>
+            <p>A <strong>36-node n8n workflow</strong> connected to a live dashboard through <strong>start and approval webhooks</strong>. Supervisor, planner, research, draft and verifier agents handle lead research and outreach drafting, while execution stays blocked until a human approves the exact draft.</p>
+            <h4>Error handling</h4>
+            <ul class="feats">
+              <li><strong>Fail-closed validation</strong> stops invalid leads, duplicate task IDs and prompt-injection text before drafting or execution</li>
+              <li><strong>Verifier quality gates</strong> check evidence, policy compliance and draft quality before approval</li>
+              <li><strong>Retry policy and circuit-breaker state</strong> contain temporary failures instead of letting them cascade</li>
+              <li><strong>Dead-letter routing</strong> isolates weak or failed tasks for review instead of sending them</li>
+              <li><strong>SHA-256 approval hashing</strong>, an idempotent outbox and outcome reconciliation prevent duplicate actions and confirm the final state</li>
+            </ul>
+            <div class="results">
+              <div class="result"><div class="num">36</div><p>Nodes in the core n8n workflow</p></div>
+              <div class="result"><div class="num">89/89</div><p>Local checks passing</p></div>
+              <div class="result"><div class="num">92/100</div><p>Verifier score in the live dashboard test</p></div>
+            </div>
+            <p class="limit"><strong>Honest limitation.</strong> This is a live-connected synthetic demo, not a production client deployment. Execution is simulated, no real email is sent, and production use still needs persistent database state, tenant security, queue workers, real tools, monitoring and alerting.</p>
+            <div class="visual" data-tilt>
+              <div class="visual-head"><span>ai-operations / control plane</span><b>fail closed</b></div>
+              <div class="pipe">
+                <div class="pipe-row"><b>Intake validation</b><span>invalid, duplicate and injection checks</span></div>
+                <div class="pipe-row"><b>Planner and research</b><span>bounded agent workflow</span></div>
+                <div class="pipe-row"><b>Draft and verifier</b><span>evidence, policy and quality gates</span></div>
+                <div class="pipe-row"><b>Human approval</b><span>exact draft with SHA-256 hash</span></div>
+                <div class="pipe-row"><b>Retry or dead letter</b><span>failed work isolated for review</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+      </article>
+
+      <!-- 03 Credit Risk -->
       <article class="case" id="credit-risk">
         <h3 class="case-head"><button class="case-toggle" id="credit-risk-toggle" type="button" aria-expanded="false" aria-controls="credit-risk-panel">
-            <span class="case-num">Case Study 02</span>
+            <span class="case-num">Case Study 03</span>
             <span class="case-toggle-main"><span class="case-title">Credit Risk ML System</span><span class="case-outcome">Explainable loan default prediction, benchmarked honestly and served through an API.</span></span>
             <span class="case-meta">XGBoost · FastAPI · Docker<br><b>0.949 ROC-AUC</b></span>
             <span class="case-icon" aria-hidden="true">+</span>
@@ -355,7 +404,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
         <div class="case-panel" id="credit-risk-panel" role="region" aria-labelledby="credit-risk-toggle"><div class="case-panel-inner">
         <div class="case-grid">
           <div class="case-side" data-reveal>
-            <div class="case-num">Case Study 02</div>
+            <div class="case-num">Case Study 03</div>
             <p class="case-tag">Loan default prediction with explainable AI</p>
             <div class="tech"><span>Python</span><span>XGBoost</span><span>scikit-learn</span><span>SHAP</span><span>FastAPI</span><span>Docker</span></div>
             <div class="case-links">
@@ -399,10 +448,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
       </div></div>
       </article>
 
-      <!-- 03 Resume Bot -->
+      <!-- 04 Resume Bot -->
       <article class="case" id="resume-bot">
         <h3 class="case-head"><button class="case-toggle" id="resume-bot-toggle" type="button" aria-expanded="false" aria-controls="resume-bot-panel">
-            <span class="case-num">Case Study 03</span>
+            <span class="case-num">Case Study 04</span>
             <span class="case-toggle-main"><span class="case-title">Resume Bot</span><span class="case-outcome">A CV-grounded RAG chatbot that refuses to invent experience.</span></span>
             <span class="case-meta">LangChain · LangGraph · FAISS<br><b>7/7 first retrieval</b></span>
             <span class="case-icon" aria-hidden="true">+</span>
@@ -410,7 +459,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
         <div class="case-panel" id="resume-bot-panel" role="region" aria-labelledby="resume-bot-toggle"><div class="case-panel-inner">
         <div class="case-grid">
           <div class="case-side" data-reveal>
-            <div class="case-num">Case Study 03</div>
+            <div class="case-num">Case Study 04</div>
             <p class="case-tag">RAG chatbot that answers from my CV, and only my CV</p>
             <div class="tech"><span>Python</span><span>LangChain</span><span>LangGraph</span><span>Groq</span><span>Hugging Face</span><span>FAISS</span><span>Streamlit</span></div>
           </div>
@@ -447,10 +496,10 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
       </div></div>
       </article>
 
-      <!-- 04 Consilium -->
+      <!-- 05 Consilium -->
       <article class="case" id="consilium">
         <h3 class="case-head"><button class="case-toggle" id="consilium-toggle" type="button" aria-expanded="false" aria-controls="consilium-panel">
-            <span class="case-num">Case Study 04</span>
+            <span class="case-num">Case Study 05</span>
             <span class="case-toggle-main"><span class="case-title">Consilium</span><span class="case-outcome">Career guidance for Intermediate students from marks, OCR and psychometric scoring.</span></span>
             <span class="case-meta">Django · PostgreSQL · OCR<br><b>169 tests passing</b></span>
             <span class="case-icon" aria-hidden="true">+</span>
@@ -458,7 +507,7 @@ footer{border-top:1px solid var(--line);padding:30px 0 40px;color:var(--faint);f
         <div class="case-panel" id="consilium-panel" role="region" aria-labelledby="consilium-toggle"><div class="case-panel-inner">
         <div class="case-grid">
           <div class="case-side" data-reveal>
-            <div class="case-num">Case Study 04</div>
+            <div class="case-num">Case Study 05</div>
             <p class="case-tag">Smart Career Advisor · Final year project, viva passed</p>
             <div class="tech"><span>Python</span><span>Django</span><span>PostgreSQL</span><span>JavaScript</span><span>OCR</span></div>
             <div class="case-links">

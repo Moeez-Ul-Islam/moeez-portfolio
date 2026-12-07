@@ -13,6 +13,7 @@ Moeez Ul Islam is an AI/ML Engineer. He builds LLM applications, Retrieval-Augme
 ## Case studies
 
 - LeadToClient: AI sales system for medical clinics built with Next.js, TypeScript, Neon PostgreSQL, Neon Auth and row-level security. Evidence-based lead research, ideal-customer-profile scoring, deduplication, reply classification and human-approved outreach. Live dashboard at https://moeez-ul-islam.github.io/leadtoclient/dashboard/
+- AI Operations Control Plane: 36-node n8n multi-agent workflow connected to a live dashboard through start and approval webhooks. Planner, research, draft and verifier agents with fail-closed handling for invalid leads, duplicate task IDs and prompt injection, verifier quality gates, retry policy, circuit-breaker state, dead-letter routing, SHA-256 approval hashing, an idempotent outbox and outcome reconciliation. A validated 23-state, 91-transition state machine passed 89 of 89 local checks. It is a synthetic simulation demo, not production client work, and no real email is sent.
 - Credit Risk ML System: XGBoost loan default model on 32,581 loans with ROC-AUC 0.949 and F1 0.824, SHAP explanations and a FastAPI prediction API packaged in Docker.
 - Resume Bot: LangChain and LangGraph RAG chatbot over his CV using FAISS retrieval. Answered 7 of 7 test questions on first retrieval and returns "This is not in the CV." for unsupported questions.
 - Consilium: Django and PostgreSQL career guidance platform with OCR marksheet processing, a 30-question psychometric test, a weighted scoring engine and 169 automated tests.
