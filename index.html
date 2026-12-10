@@ -307,11 +307,19 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
  .hero .stats{padding:4px 16px}.hero .stat+.stat{border-left:0;border-top-color:rgba(255,255,255,.28)}
  .contact{padding:32px 22px 36px}
 }
+
+/* Kashmir landscape background behind glass */
+.kashmir-bg{position:absolute;inset:-9% 0;background:url("assets/kashmir-valley.jpg") center 54%/cover no-repeat;will-change:transform;transform:scale(1.04)}
+.kashmir-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(29,78,216,.58) 0%,rgba(109,40,217,.46) 36%,rgba(8,145,178,.48) 68%,rgba(13,148,136,.56) 100%),linear-gradient(to bottom,rgba(15,23,72,.18),rgba(15,23,72,.08) 42%,rgba(15,23,72,.34))}
+.hero{background:linear-gradient(145deg,rgba(255,255,255,.26),rgba(255,255,255,.08) 55%,rgba(255,255,255,.15))}
+.photo-credit{font-size:.78rem;opacity:.86}
+.photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:640px){.kashmir-bg{background-position:58% 50%}}
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
-<div class="ambient" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="ring"></span></div>
+<div class="ambient" aria-hidden="true"><span class="kashmir-bg"></span><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="ring"></span></div>
 <a class="skip" href="#work">Skip to work</a>
 <main id="top">
   <header class="hero wrap">
@@ -631,6 +639,7 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
   <div class="wrap foot-in">
     <span>© 2026 Moeez Ul Islam</span>
     <span>Real numbers. Honest labels. Human approval.</span>
+    <span class="photo-credit">Background photo by <a href="https://commons.wikimedia.org/wiki/File:Azad_kashmir.jpg" target="_blank" rel="noopener">Murtaza Mahmud</a>, <a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>, resized and compressed.</span>
   </div>
 </footer>
 
@@ -710,6 +719,8 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
   if (window.ScrollTrigger) {
     gsap.to(".scroll-progress",{scaleX:1,ease:"none",
       scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:.25}});
+    gsap.to(".kashmir-bg",{yPercent:7,ease:"none",
+      scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1.2}});
     gsap.to(".orb-a",{yPercent:55,ease:"none",
       scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1.2}});
     gsap.to(".ring",{y:-150,ease:"none",
