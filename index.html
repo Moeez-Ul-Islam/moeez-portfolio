@@ -13,7 +13,11 @@
 <meta property="og:description" content="AI systems with guardrails. LeadToClient, AI Operations Control Plane, Credit Risk ML, Resume Bot and Consilium, with real numbers and honest limits.">
 <meta property="og:url" content="https://moeez-ul-islam.github.io/moeez-portfolio/">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231b1b18'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='30' font-weight='700' fill='%23fbfaf7' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
+<meta property="og:image" content="https://moeez-ul-islam.github.io/moeez-portfolio/assets/moeez-logo-512.png">
+<meta name="theme-color" content="#0d9488">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -343,6 +347,20 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
   .project-logo{flex-basis:42px;width:42px;height:42px}
   .acc-icon{width:28px;height:28px}
 }
+
+/* Brand logo in top nav */
+.hero-nav-in{justify-content:space-between;gap:20px}
+.hero-brand{display:inline-flex;align-items:center;gap:11px;flex:0 0 auto;color:#fff;font-weight:800;font-size:1.06rem;letter-spacing:-.02em;text-shadow:0 1px 12px rgba(15,23,72,.25)}
+.hero-brand:hover{color:#fff;text-decoration:none}
+.hero-brand .brand-mark{width:44px;height:44px;display:block;border-radius:13px;box-shadow:0 12px 28px rgba(15,23,72,.30),inset 0 1px 0 rgba(255,255,255,.65)}
+.hero-brand .brand-name span{color:#fdba74}
+.hero-nav-links{display:flex;align-items:center;gap:clamp(28px,5vw,72px)}
+@media(max-width:640px){
+  .hero-nav-in{gap:12px}
+  .hero-brand .brand-mark{width:38px;height:38px;border-radius:11px}
+  .hero-brand .brand-name{display:none}
+  .hero-nav-links{gap:16px}
+}
 </style>
 </head>
 <body>
@@ -353,10 +371,16 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
   <header class="hero wrap">
     <nav class="hero-nav" aria-label="Main">
       <div class="hero-nav-in">
-        <a href="#top">Home</a>
-        <a href="#work">Project</a>
-        <a href="Moeez_Ul_Islam_Resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="hire-nav" href="#contact">Hire Me</a>
+        <a class="hero-brand" href="#top" aria-label="Moeez Ul Islam home">
+          <img class="brand-mark" src="assets/moeez-logo.svg" alt="" width="44" height="44">
+          <span class="brand-name">Moeez<span>.</span></span>
+        </a>
+        <div class="hero-nav-links">
+          <a href="#top">Home</a>
+          <a href="#work">Project</a>
+          <a href="Moeez_Ul_Islam_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+          <a class="hire-nav" href="#contact">Hire Me</a>
+        </div>
       </div>
     </nav>
     <div class="hero-grid">
