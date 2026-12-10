@@ -315,6 +315,34 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
 .photo-credit{font-size:.78rem;opacity:.86}
 .photo-credit a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){.kashmir-bg{background-position:58% 50%}}
+
+/* Project logos: distinct marks, full names always visible */
+.project-logo{flex:0 0 54px;width:54px;height:54px;display:grid;place-items:center;border-radius:16px;color:#fff;border:1px solid rgba(255,255,255,.78);box-shadow:0 12px 26px rgba(15,23,72,.16),inset 0 1px 0 rgba(255,255,255,.75);position:relative;overflow:hidden}
+.project-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.34),transparent 48%)}
+.project-logo svg{width:30px;height:30px;position:relative;z-index:1;fill:none;stroke:currentColor;stroke-width:2.15;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 2px 5px rgba(15,23,72,.2))}
+.logo-lead{background:linear-gradient(145deg,#0f766e,#14b8a6)}
+.logo-ops{background:linear-gradient(145deg,#172554,#6d28d9)}
+.logo-credit{background:linear-gradient(145deg,#b45309,#f97316)}
+.logo-resume{background:linear-gradient(145deg,#0369a1,#06b6d4)}
+.logo-consilium{background:linear-gradient(145deg,#0b3b5e,#0f766e)}
+.logo-more{background:linear-gradient(145deg,#7c3aed,#db2777)}
+#work .acc-btn{align-items:center;gap:16px}
+#work .acc-main{flex:1 1 auto;min-width:0}
+#work .acc-title,#work .acc-sub{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+#work .acc-tag{flex:0 0 auto}
+@media(max-width:640px){
+  #work .acc-btn{gap:12px;padding:16px}
+  .project-logo{flex-basis:46px;width:46px;height:46px;border-radius:14px}
+  .project-logo svg{width:26px;height:26px}
+  #work .acc-title{font-size:1rem;line-height:1.25}
+  #work .acc-sub{font-size:.86rem;line-height:1.45}
+  #work .acc-body{padding-left:18px}
+}
+@media(max-width:380px){
+  #work .acc-btn{gap:10px;padding:15px 14px}
+  .project-logo{flex-basis:42px;width:42px;height:42px}
+  .acc-icon{width:28px;height:28px}
+}
 </style>
 </head>
 <body>
@@ -436,7 +464,7 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
 
       <div class="acc-item" id="leadtoclient">
         <button class="acc-btn" aria-expanded="false" aria-controls="panel-lead" id="btn-lead">
-          <span class="acc-num">01</span>
+          <span class="project-logo logo-lead" role="img" aria-label="LeadToClient logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
           <span class="acc-main"><span class="acc-title">LeadToClient</span><span class="acc-sub">AI sales system. Evidence based research, human approved outreach.</span></span>
           <span class="acc-tag">Live Dashboard</span>
           <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
@@ -458,7 +486,7 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
 
       <div class="acc-item" id="ai-operations-control-plane">
         <button class="acc-btn" aria-expanded="false" aria-controls="panel-ops" id="btn-ops">
-          <span class="acc-num">02</span>
+          <span class="project-logo logo-ops" role="img" aria-label="AI Operations Control Plane logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 15.5 7M7.3 8.2l3.2 7.3M16.8 9.2l-3.4 6.4"/></svg></span>
           <span class="acc-main"><span class="acc-title">AI Operations Control Plane</span><span class="acc-sub">Multi agent n8n system that fails closed instead of sending bad work.</span></span>
           <span class="acc-tag">Synthetic Demo</span>
           <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
@@ -480,7 +508,7 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
 
       <div class="acc-item" id="credit-risk">
         <button class="acc-btn" aria-expanded="false" aria-controls="panel-credit" id="btn-credit">
-          <span class="acc-num">03</span>
+          <span class="project-logo logo-credit" role="img" aria-label="Credit Risk ML System logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/><path d="m4 7 5-3 4 4 6-5"/></svg></span>
           <span class="acc-main"><span class="acc-title">Credit Risk ML System</span><span class="acc-sub">Loan default prediction where every score comes with its reasons.</span></span>
           <span class="acc-tag">Machine Learning</span>
           <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
@@ -501,7 +529,7 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
 
       <div class="acc-item" id="resume-bot">
         <button class="acc-btn" aria-expanded="false" aria-controls="panel-resume" id="btn-resume">
-          <span class="acc-num">04</span>
+          <span class="project-logo logo-resume" role="img" aria-label="Resume Bot logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v5h5M10 12h5M10 16h5"/><circle cx="17.5" cy="17.5" r="3.5" fill="currentColor" stroke="none"/></svg></span>
           <span class="acc-main"><span class="acc-title">Resume Bot</span><span class="acc-sub">RAG chatbot that answers from my CV only. It refuses to invent.</span></span>
           <span class="acc-tag">RAG</span>
           <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
@@ -522,7 +550,7 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
 
       <div class="acc-item" id="consilium">
         <button class="acc-btn" aria-expanded="false" aria-controls="panel-consilium" id="btn-consilium">
-          <span class="acc-num">05</span>
+          <span class="project-logo logo-consilium" role="img" aria-label="Consilium logo"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></span>
           <span class="acc-main"><span class="acc-title">Consilium</span><span class="acc-sub">Career guidance from marks, marksheet OCR and psychometric scoring.</span></span>
           <span class="acc-tag">Full Stack</span>
           <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
@@ -542,7 +570,7 @@ footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);c
 
       <div class="acc-item">
         <button class="acc-btn" aria-expanded="false" aria-controls="panel-more" id="btn-more">
-          <span class="acc-num">06</span>
+          <span class="project-logo logo-more" role="img" aria-label="More builds logo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13v7M13 16.5h7"/></svg></span>
           <span class="acc-main"><span class="acc-title">More builds</span><span class="acc-sub">Smaller builds and concept demos, labelled honestly.</span></span>
           <span class="acc-tag">Demos</span>
           <span class="acc-icon" aria-hidden="true"><svg viewBox="0 0 14 14"><path d="M7 1v12M1 7h12"/></svg></span>
