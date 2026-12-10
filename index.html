@@ -131,9 +131,51 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--faint);f
 .foot-in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .reveal{opacity:1}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+
+/* Rich motion layer: minimalist content, expressive GSAP */
+body{background:
+ radial-gradient(900px 520px at 88% -8%,rgba(15,118,110,.13),transparent 62%),
+ radial-gradient(720px 460px at -12% 34%,rgba(180,83,9,.08),transparent 60%),
+ var(--bg)}
+.scroll-progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:200;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),#2dd4bf,var(--amber));box-shadow:0 1px 14px rgba(15,118,110,.35)}
+.ambient{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.ambient::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(27,27,24,.13) 1px,transparent 1px);background-size:26px 26px;opacity:.16;mask-image:linear-gradient(to bottom,black,transparent 72%)}
+.orb{position:absolute;border-radius:50%;filter:blur(2px);opacity:.55;will-change:transform}
+.orb-a{width:340px;height:340px;right:-110px;top:90px;background:radial-gradient(circle at 35% 35%,rgba(45,212,191,.5),rgba(15,118,110,.08) 68%,transparent 72%)}
+.orb-b{width:230px;height:230px;left:-90px;top:58vh;background:radial-gradient(circle at 35% 35%,rgba(251,191,36,.42),rgba(180,83,9,.06) 68%,transparent 72%)}
+.ring{position:absolute;width:150px;height:150px;right:7vw;top:430px;border:1px solid rgba(15,118,110,.28);border-radius:50%;will-change:transform}
+.ring::after{content:"";position:absolute;inset:24px;border:1px dashed rgba(15,118,110,.32);border-radius:50%}
+.hero{position:relative}
+h1 .line{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+h1 .line-inner{display:block;will-change:transform}
+.eyebrow i{box-shadow:0 0 0 0 rgba(15,118,110,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(15,118,110,0)}100%{box-shadow:0 0 0 0 rgba(15,118,110,0)}}
+.btn{position:relative;overflow:hidden;will-change:transform}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%);transform:translateX(-130%)}
+.btn:hover::after{transform:translateX(130%);transition:transform .65s ease}
+.stats{position:relative}
+.stats::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:100%;background:var(--accent);transform-origin:0 50%;transform:scaleX(var(--stats-line,0))}
+.stat b{font-variant-numeric:tabular-nums}
+.sec-label{display:flex;align-items:center;gap:12px}
+.sec-label::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,rgba(15,118,110,.55),transparent);transform-origin:0 50%}
+.acc-item{position:relative;transition:background .3s ease}
+.acc-item::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:99px;background:var(--accent);transform:scaleY(0);transform-origin:50% 0;transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.acc-item:hover{background:linear-gradient(90deg,rgba(230,244,241,.72),transparent 72%)}
+.acc-item:hover::before,.acc-item:has(.acc-btn[aria-expanded="true"])::before{transform:scaleY(1)}
+.acc-btn{transition:transform .3s ease}
+.acc-item:hover .acc-btn{transform:translateX(6px)}
+.acc-title{transition:color .2s ease,letter-spacing .3s ease}
+.acc-item:hover .acc-title{letter-spacing:-.005em}
+.chips span{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.chips span:hover{transform:translateY(-3px);border-color:rgba(15,118,110,.55);box-shadow:0 10px 24px rgba(15,118,110,.13)}
+.flow-node,.flow-outcome{will-change:transform,opacity}
+.contact h2{max-width:680px}
+@media(max-width:640px){.flow-outcomes{margin-left:0}.ring{display:none}.orb-a{width:240px;height:240px}.acc-item:hover .acc-btn{transform:none}}
 </style>
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="ring"></span></div>
 <a class="skip" href="#work">Skip to work</a>
 <nav aria-label="Main">
   <div class="wrap nav-in">
@@ -147,7 +189,7 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--faint);f
 <main id="top">
   <header class="hero wrap">
     <span class="eyebrow"><i></i>Open to AI/ML and automation roles</span>
-    <h1>AI that does the work.<br><span class="serif">Humans keep the control.</span></h1>
+    <h1><span class="line"><span class="line-inner">AI that does the work.</span></span><span class="line"><span class="line-inner serif">Humans keep the control.</span></span></h1>
     <p class="role">Moeez Ul Islam · AI/ML Engineer</p>
     <p class="value">I build <strong>LLM applications, RAG systems, agent harnesses and ML products</strong> end to end. Automation does the research and drafting. A human approves before anything is sent.</p>
     <div class="cta">
@@ -156,9 +198,9 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--faint);f
       <a class="btn ghost" href="#contact">Contact</a>
     </div>
     <div class="stats" aria-label="Proof numbers">
-      <div class="stat"><b>0.949</b><span>Credit Risk ROC-AUC on 32,581 loans</span></div>
-      <div class="stat"><b>89/89</b><span>Local checks in the agent workflow</span></div>
-      <div class="stat"><b>169</b><span>Automated tests passing in Consilium</span></div>
+      <div class="stat"><b data-count="0.949" data-decimals="3">0.949</b><span>Credit Risk ROC-AUC on 32,581 loans</span></div>
+      <div class="stat"><b data-count="89" data-suffix="/89">89/89</b><span>Local checks in the agent workflow</span></div>
+      <div class="stat"><b data-count="169">169</b><span>Automated tests passing in Consilium</span></div>
     </div>
   </header>
 
@@ -426,14 +468,18 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--faint);f
       var panel = document.getElementById(btn.getAttribute("aria-controls"));
       btn.setAttribute("aria-expanded","false");
       if (reduced || !window.gsap) { panel.hidden = true; panel.style.height = "0px"; return; }
-      gsap.to(panel,{height:0,duration:.38,ease:"power3.inOut",onComplete:function(){panel.hidden=true;}});
+      gsap.to(panel,{height:0,duration:.38,ease:"power3.inOut",onComplete:function(){panel.hidden=true;if(window.ScrollTrigger)ScrollTrigger.refresh();}});
     }
     function open(btn){
       var panel = document.getElementById(btn.getAttribute("aria-controls"));
       btn.setAttribute("aria-expanded","true");
       panel.hidden = false;
       if (reduced || !window.gsap) { panel.style.height = "auto"; return; }
-      gsap.fromTo(panel,{height:0},{height:"auto",duration:.45,ease:"power3.inOut"});
+      gsap.fromTo(panel,{height:0},{height:"auto",duration:.5,ease:"power3.inOut",onComplete:function(){if(window.ScrollTrigger)ScrollTrigger.refresh();}});
+      var flowBits = panel.querySelectorAll(".flow-node,.flow-outcome,.harness");
+      if (flowBits.length) gsap.fromTo(flowBits,{y:18,opacity:0,scale:.985},{y:0,opacity:1,scale:1,duration:.55,stagger:.07,delay:.12,ease:"power3.out",clearProps:"scale"});
+      var chips = panel.querySelectorAll(".chips span");
+      if (chips.length) gsap.fromTo(chips,{y:12,opacity:0},{y:0,opacity:1,duration:.4,stagger:.035,delay:.1,ease:"power2.out"});
       gsap.fromTo(panel.querySelector(".acc-body"),{y:10,opacity:0},{y:0,opacity:1,duration:.4,delay:.08,ease:"power2.out"});
     }
     buttons.forEach(function(btn){
@@ -445,14 +491,75 @@ footer{border-top:1px solid var(--line);padding:26px 0 34px;color:var(--faint);f
     });
   });
 
-  // Subtle GSAP entrance only. No pinning, no marquee.
+  // Rich GSAP + ScrollTrigger motion. Content stays minimalist and click-to-open.
   if (reduced || !window.gsap) return;
   if (window.ScrollTrigger) gsap.registerPlugin(ScrollTrigger);
-  gsap.from(".hero > *",{y:22,opacity:0,duration:.7,stagger:.08,ease:"power3.out"});
+
+  var heroTl = gsap.timeline({defaults:{ease:"power3.out"}});
+  heroTl
+    .from("nav",{y:-28,opacity:0,duration:.65})
+    .from(".eyebrow",{y:18,opacity:0,scale:.96,duration:.55},"-=.3")
+    .from("h1 .line-inner",{yPercent:115,rotate:1.5,duration:.95,stagger:.13,ease:"power4.out"},"-=.25")
+    .from(".role,.value",{y:24,opacity:0,duration:.65,stagger:.1},"-=.55")
+    .from(".cta .btn",{y:22,opacity:0,scale:.96,duration:.55,stagger:.08,ease:"back.out(1.6)"},"-=.4")
+    .from(".stat",{y:28,opacity:0,duration:.65,stagger:.1},"-=.35")
+    .to(".stats",{ "--stats-line":1,duration:.9,ease:"power2.inOut"},"-=.45");
+
+  // Counters
+  document.querySelectorAll("[data-count]").forEach(function(el){
+    var end = parseFloat(el.getAttribute("data-count"));
+    var decimals = parseInt(el.getAttribute("data-decimals") || "0",10);
+    var suffix = el.getAttribute("data-suffix") || "";
+    var obj = {v:0};
+    gsap.to(obj,{v:end,duration:1.5,delay:.55,ease:"power2.out",onUpdate:function(){
+      el.textContent = obj.v.toFixed(decimals) + suffix;
+    }});
+  });
+
+  // Ambient parallax + gentle drift
+  gsap.to(".orb-a",{y:90,x:-35,rotate:8,duration:7,repeat:-1,yoyo:true,ease:"sine.inOut"});
+  gsap.to(".orb-b",{y:-70,x:30,duration:8,repeat:-1,yoyo:true,ease:"sine.inOut"});
+  gsap.to(".ring",{rotate:360,duration:36,repeat:-1,ease:"none"});
+
   if (window.ScrollTrigger) {
-    gsap.utils.toArray("section .sec-label, section h2, section .acc").forEach(function(el){
-      gsap.from(el,{y:18,opacity:0,duration:.6,ease:"power2.out",
-        scrollTrigger:{trigger:el,start:"top 88%",once:true}});
+    gsap.to(".scroll-progress",{scaleX:1,ease:"none",
+      scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:.25}});
+    gsap.to(".orb-a",{yPercent:55,ease:"none",
+      scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1.2}});
+    gsap.to(".ring",{y:-150,ease:"none",
+      scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
+    gsap.to(".hero h1",{y:-34,opacity:.32,ease:"none",
+      scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 18%",scrub:true}});
+    gsap.to(".stats",{y:-18,ease:"none",
+      scrollTrigger:{trigger:".hero",start:"center top",end:"bottom top",scrub:true}});
+
+    document.querySelectorAll("main section").forEach(function(sec){
+      var tl = gsap.timeline({scrollTrigger:{trigger:sec,start:"top 82%",once:true}});
+      tl.from(sec.querySelector(".sec-label"),{x:-26,opacity:0,duration:.55,ease:"power3.out"})
+        .from(sec.querySelector("h2"),{y:34,opacity:0,clipPath:"inset(0 0 100% 0)",duration:.75,ease:"power3.out"},"-=.32");
+      var note = sec.querySelector(".sec-note");
+      if (note) tl.from(note,{y:18,opacity:0,duration:.5,ease:"power2.out"},"-=.42");
+      var rows = sec.querySelectorAll(".acc-item,.contact-links .btn");
+      if (rows.length) tl.from(rows,{y:30,opacity:0,rotateX:-5,transformOrigin:"50% 0",duration:.62,stagger:.075,ease:"power3.out",clearProps:"transform"},"-=.3");
+    });
+  }
+
+  // Desktop-only magnetic buttons + subtle accordion tilt/glow.
+  if (window.matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    document.querySelectorAll(".btn").forEach(function(btn){
+      btn.addEventListener("mousemove",function(e){
+        var r=btn.getBoundingClientRect();
+        gsap.to(btn,{x:(e.clientX-r.left-r.width/2)*.14,y:(e.clientY-r.top-r.height/2)*.22,duration:.35,ease:"power2.out"});
+      });
+      btn.addEventListener("mouseleave",function(){gsap.to(btn,{x:0,y:0,duration:.55,ease:"elastic.out(1,.45)"});});
+    });
+    document.querySelectorAll(".acc-item").forEach(function(item){
+      item.addEventListener("mousemove",function(e){
+        var r=item.getBoundingClientRect();
+        var px=(e.clientX-r.left)/r.width-.5, py=(e.clientY-r.top)/r.height-.5;
+        gsap.to(item,{rotateY:px*1.4,rotateX:py*-1.1,transformPerspective:900,duration:.4,ease:"power2.out"});
+      });
+      item.addEventListener("mouseleave",function(){gsap.to(item,{rotateX:0,rotateY:0,duration:.55,ease:"power3.out"});});
     });
   }
 })();
