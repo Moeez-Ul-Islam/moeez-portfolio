@@ -244,31 +244,138 @@ footer{margin-top:64px;background:rgba(255,255,255,.42);border-top:1px solid var
   .acc-body{padding:2px 18px 22px}
   .contact{padding:32px 22px 36px;border-radius:24px}
 }
+
+/* Reference-inspired gradient glass hero */
+body{background:linear-gradient(135deg,#1d4ed8 0%,#6d28d9 34%,#0891b2 68%,#0d9488 100%);background-attachment:fixed;color:#fff}
+.wrap{width:min(1180px,94vw)}
+.ambient::before{background-image:radial-gradient(rgba(255,255,255,.55) 1px,transparent 1px);opacity:.14}
+.orb-a{background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.55),rgba(45,212,191,.18) 68%,transparent 72%)}
+.orb-b{background:radial-gradient(circle at 35% 35%,rgba(249,115,22,.5),rgba(168,85,247,.12) 68%,transparent 72%)}
+.hero{margin:18px auto 0;min-height:calc(100svh - 36px);padding:26px 56px 34px;display:flex;flex-direction:column;background:linear-gradient(145deg,rgba(255,255,255,.30),rgba(255,255,255,.10) 55%,rgba(255,255,255,.18));border:1px solid rgba(255,255,255,.55);border-radius:30px;box-shadow:0 30px 80px rgba(15,23,72,.28),inset 0 1px 0 rgba(255,255,255,.75);-webkit-backdrop-filter:blur(22px) saturate(155%);backdrop-filter:blur(22px) saturate(155%);overflow:hidden}
+.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;right:-170px;top:-230px;background:radial-gradient(circle,rgba(255,255,255,.34),transparent 68%);pointer-events:none}
+.hero-nav{position:relative;top:auto;z-index:5;background:transparent;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.hero-nav-in{display:flex;align-items:center;justify-content:center;gap:clamp(28px,7vw,110px);padding:8px 0 4px;font-weight:600;font-size:.98rem}
+.hero-nav a{color:rgba(255,255,255,.94);text-shadow:0 1px 12px rgba(15,23,72,.25)}
+.hero-nav a:hover{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.hero-nav .hire-nav{background:#fff;color:#111827;padding:11px 28px;border-radius:10px;box-shadow:0 14px 34px rgba(15,23,72,.22);text-shadow:none}
+.hero-nav .hire-nav:hover{background:#ffedd5;color:#9a3412;text-decoration:none}
+.hero-grid{position:relative;z-index:2;flex:1;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(360px,.98fr);align-items:center;gap:36px;padding:34px 0 8px}
+.hero-copy{max-width:590px}
+.hero .eyebrow{background:rgba(255,255,255,.20);border-color:rgba(255,255,255,.5);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.65)}
+.hero .eyebrow i{background:#fb923c}
+.hero h1{margin-top:24px;font-size:clamp(3.7rem,7.2vw,6.4rem);line-height:.98;letter-spacing:-.055em;color:#111827}
+.hero h1 .name{color:#f97316}
+.hero .role{color:rgba(255,255,255,.92);font-size:.9rem}
+.hero .value{color:rgba(255,255,255,.96);font-size:1.13rem;line-height:1.65;text-shadow:0 1px 14px rgba(15,23,72,.22)}
+.hero .value strong{color:#fff}
+.hero .cta{margin-top:34px}
+.hero .btn{background:#fff;color:#111827;border-color:rgba(255,255,255,.8);border-radius:10px;padding:14px 34px;box-shadow:0 16px 36px rgba(15,23,72,.24)}
+.hero .btn:hover{background:#ffedd5;color:#9a3412}
+.hero .btn.ghost{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.55)}
+.hero .btn.ghost:hover{background:rgba(255,255,255,.28);color:#fff}
+.hero-visual{position:relative;min-height:520px;display:grid;place-items:center}
+.hero-visual svg{width:min(560px,100%);height:auto;overflow:visible;filter:drop-shadow(0 28px 42px rgba(15,23,72,.28))}
+.exp-badge{position:absolute;right:0;bottom:5%;background:rgba(15,23,72,.30);padding:14px 22px;border:1px solid rgba(255,255,255,.65);border-radius:14px;-webkit-backdrop-filter:blur(16px) saturate(150%);backdrop-filter:blur(16px) saturate(150%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 18px 40px rgba(15,23,72,.2);color:#fff;text-align:center;line-height:1.25}
+.exp-badge b{display:block;font-size:1.15rem}
+.exp-badge span{font-size:.86rem;opacity:.92}
+.float-chip{position:absolute;padding:9px 15px;border-radius:999px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.6);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-weight:700;font-size:.86rem;box-shadow:0 14px 34px rgba(15,23,72,.18)}
+.chip-rag{left:1%;top:18%}.chip-agent{right:0;top:9%}.chip-ml{left:5%;bottom:8%}
+.hero .stats{position:relative;z-index:2;margin-top:8px;background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.45);color:#fff}
+.hero .stat span{color:rgba(255,255,255,.88)}
+.hero .stat+.stat{border-left-color:rgba(255,255,255,.28)}
+main section{padding-top:64px}
+.sec-label{color:#ffedd5}.sec-label::after{background:linear-gradient(90deg,rgba(255,255,255,.75),transparent)}
+main section h2{color:#fff}.main section .serif,main section .serif{color:#fdba74}
+.sec-note{color:rgba(255,255,255,.9)}
+.acc-item{background:linear-gradient(145deg,rgba(255,255,255,.82),rgba(255,255,255,.62));color:var(--ink)}
+.acc-item:hover{background:linear-gradient(145deg,rgba(255,255,255,.92),rgba(255,237,213,.72))}
+.contact{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.12));border-color:rgba(255,255,255,.55);color:#fff}
+.contact .sec-note{color:rgba(255,255,255,.92)}
+footer{background:rgba(255,255,255,.12);border-top-color:rgba(255,255,255,.35);color:rgba(255,255,255,.88)}
+@media(max-width:900px){
+ .hero{padding:22px 28px 28px;min-height:auto}
+ .hero-grid{grid-template-columns:1fr;padding-top:42px;gap:8px}
+ .hero-copy{max-width:680px}.hero-visual{min-height:420px}
+ .hero-nav-in{gap:28px;justify-content:space-between}
+}
+@media(max-width:560px){
+ .wrap{width:94vw}.hero{margin-top:10px;padding:18px 20px 24px;border-radius:24px}
+ .hero-nav-in{gap:14px;font-size:.86rem}.hero-nav .hire-nav{padding:9px 16px}
+ .hero h1{font-size:3.55rem}.hero .value{font-size:1.02rem}
+ .hero-visual{min-height:350px}.exp-badge{right:0;bottom:8%;padding:11px 16px}
+ .chip-agent{top:4%}.chip-rag{top:12%}.chip-ml{bottom:3%}
+ .hero .stats{padding:4px 16px}.hero .stat+.stat{border-left:0;border-top-color:rgba(255,255,255,.28)}
+ .contact{padding:32px 22px 36px}
+}
 </style>
 </head>
 <body>
 <div class="scroll-progress" aria-hidden="true"></div>
 <div class="ambient" aria-hidden="true"><span class="orb orb-a"></span><span class="orb orb-b"></span><span class="ring"></span></div>
 <a class="skip" href="#work">Skip to work</a>
-<nav aria-label="Main">
-  <div class="wrap nav-in">
-    <a class="logo" href="#top">Moeez Ul Islam<span>.</span></a>
-    <div class="navlinks">
-      <a href="#work">Work</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#faq">FAQ</a><a href="#contact">Contact</a>
-    </div>
-  </div>
-</nav>
-
 <main id="top">
   <header class="hero wrap">
-    <span class="eyebrow"><i></i>Open to AI/ML and automation roles</span>
-    <h1><span class="line"><span class="line-inner">AI that does the work.</span></span><span class="line"><span class="line-inner serif">Humans keep the control.</span></span></h1>
-    <p class="role">Moeez Ul Islam · AI/ML Engineer</p>
-    <p class="value">I build <strong>LLM applications, RAG systems, agent harnesses and ML products</strong> end to end. Automation does the research and drafting. A human approves before anything is sent.</p>
-    <div class="cta">
-      <a class="btn" href="#work">See the work</a>
-      <a class="btn ghost" href="https://github.com/Moeez-Ul-Islam" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="#contact">Contact</a>
+    <nav class="hero-nav" aria-label="Main">
+      <div class="hero-nav-in">
+        <a href="#top">Home</a>
+        <a href="#work">Project</a>
+        <a href="Moeez_Ul_Islam_Resume.pdf" target="_blank" rel="noopener">Resume</a>
+        <a class="hire-nav" href="#contact">Hire Me</a>
+      </div>
+    </nav>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><i></i>Open to AI/ML and automation roles</span>
+        <h1><span class="line"><span class="line-inner">Hi! I&rsquo;m</span></span><span class="line"><span class="line-inner name">Moeez</span></span></h1>
+        <p class="role">AI/ML Engineer · Agentic AI · LLM Applications</p>
+        <p class="value">I build <strong>LLM applications, RAG systems, agent harnesses and ML products</strong> end to end. Automation does the research and drafting. A human approves before anything is sent.</p>
+        <div class="cta">
+          <a class="btn" href="#contact">Hire Me</a>
+          <a class="btn ghost" href="#work">See Projects</a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-label="Original AI workspace illustration with an agent dashboard, model nodes and an orbit ring">
+        <svg viewBox="0 0 560 520" role="img" aria-labelledby="visual-title visual-desc">
+          <title id="visual-title">AI agent workspace</title>
+          <desc id="visual-desc">A glass dashboard connected to RAG, verifier and human approval nodes.</desc>
+          <defs>
+            <linearGradient id="panelGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff" stop-opacity=".92"/><stop offset="1" stop-color="#dbeafe" stop-opacity=".58"/></linearGradient>
+            <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f97316"/><stop offset="1" stop-color="#7c3aed"/></linearGradient>
+            <linearGradient id="screenGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#172554"/><stop offset="1" stop-color="#0f766e"/></linearGradient>
+          </defs>
+          <ellipse class="orbit" cx="280" cy="300" rx="255" ry="58" fill="none" stroke="#a78bfa" stroke-width="7" opacity=".72" transform="rotate(-9 280 300)"/>
+          <circle cx="82" cy="118" r="34" fill="#ffffff" opacity=".18"/><circle cx="486" cy="150" r="48" fill="#ffffff" opacity=".14"/>
+          <path d="M118 392 L442 392 L486 452 L74 452 Z" fill="#e0f2fe" opacity=".9"/>
+          <path d="M118 392 L442 392 L458 416 L102 416 Z" fill="#bae6fd"/>
+          <rect x="118" y="112" width="324" height="282" rx="26" fill="url(#panelGrad)" stroke="#ffffff" stroke-width="2"/>
+          <rect x="140" y="134" width="280" height="220" rx="18" fill="url(#screenGrad)"/>
+          <circle cx="164" cy="156" r="6" fill="#fb923c"/><circle cx="186" cy="156" r="6" fill="#facc15"/><circle cx="208" cy="156" r="6" fill="#2dd4bf"/>
+          <rect x="158" y="184" width="150" height="16" rx="8" fill="#ffffff" opacity=".92"/>
+          <rect x="158" y="214" width="220" height="10" rx="5" fill="#bfdbfe" opacity=".75"/>
+          <rect x="158" y="236" width="188" height="10" rx="5" fill="#bfdbfe" opacity=".55"/>
+          <path d="M164 326 L218 292 L262 308 L322 258 L392 282" fill="none" stroke="#fb923c" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="218" cy="292" r="9" fill="#fff"/><circle cx="322" cy="258" r="9" fill="#fff"/><circle cx="392" cy="282" r="9" fill="#fff"/>
+          <g class="agent-bot">
+            <rect x="226" y="42" width="108" height="82" rx="28" fill="#ffffff" opacity=".96"/>
+            <rect x="246" y="62" width="68" height="42" rx="18" fill="#172554"/>
+            <circle cx="266" cy="83" r="7" fill="#2dd4bf"/><circle cx="294" cy="83" r="7" fill="#fb923c"/>
+            <path d="M280 42 V24" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><circle cx="280" cy="18" r="9" fill="#f97316"/>
+          </g>
+          <g font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700">
+            <circle cx="92" cy="238" r="34" fill="#ffffff" opacity=".92"/><text x="92" y="244" text-anchor="middle" fill="#6d28d9">RAG</text>
+            <circle cx="474" cy="252" r="38" fill="#ffffff" opacity=".92"/><text x="474" y="248" text-anchor="middle" fill="#0f766e">Verify</text><text x="474" y="268" text-anchor="middle" fill="#0f766e" font-size="12">gate</text>
+            <circle cx="452" cy="92" r="30" fill="url(#accentGrad)"/><text x="452" y="98" text-anchor="middle" fill="#ffffff">AI</text>
+          </g>
+          <path d="M126 238 C170 238 190 220 226 196" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 8" opacity=".8"/>
+          <path d="M436 252 C408 244 398 226 372 202" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 8" opacity=".8"/>
+          <path d="M430 112 C396 128 366 126 334 104" fill="none" stroke="#ffffff" stroke-width="3" stroke-dasharray="7 8" opacity=".8"/>
+        </svg>
+        <span class="float-chip chip-rag">RAG Systems</span>
+        <span class="float-chip chip-agent">AI Agents</span>
+        <span class="float-chip chip-ml">ML Products</span>
+        <div class="exp-badge"><b>1 Year</b><span>Experience</span></div>
+      </div>
     </div>
     <div class="stats" aria-label="Proof numbers">
       <div class="stat"><b data-count="0.949" data-decimals="3">0.949</b><span>Credit Risk ROC-AUC on 32,581 loans</span></div>
@@ -575,6 +682,8 @@ footer{margin-top:64px;background:rgba(255,255,255,.42);border-top:1px solid var
     .from("h1 .line-inner",{yPercent:115,rotate:1.5,duration:.95,stagger:.13,ease:"power4.out"},"-=.25")
     .from(".role,.value",{y:24,opacity:0,duration:.65,stagger:.1},"-=.55")
     .from(".cta .btn",{y:22,opacity:0,scale:.96,duration:.55,stagger:.08,ease:"back.out(1.6)"},"-=.4")
+    .from(".hero-visual",{y:44,opacity:0,scale:.96,duration:.9,ease:"power3.out"},"-=.65")
+    .from(".float-chip,.exp-badge",{y:22,opacity:0,scale:.9,duration:.55,stagger:.09,ease:"back.out(1.7)"},"-=.45")
     .from(".stat",{y:28,opacity:0,duration:.65,stagger:.1},"-=.35")
     .to(".stats",{ "--stats-line":1,duration:.9,ease:"power2.inOut"},"-=.45");
 
@@ -593,6 +702,10 @@ footer{margin-top:64px;background:rgba(255,255,255,.42);border-top:1px solid var
   gsap.to(".orb-a",{y:90,x:-35,rotate:8,duration:7,repeat:-1,yoyo:true,ease:"sine.inOut"});
   gsap.to(".orb-b",{y:-70,x:30,duration:8,repeat:-1,yoyo:true,ease:"sine.inOut"});
   gsap.to(".ring",{rotate:360,duration:36,repeat:-1,ease:"none"});
+  gsap.to(".agent-bot",{y:-10,duration:2.6,repeat:-1,yoyo:true,ease:"sine.inOut"});
+  gsap.to(".float-chip",{y:-12,duration:2.8,repeat:-1,yoyo:true,ease:"sine.inOut",stagger:.35});
+  gsap.to(".exp-badge",{y:-9,duration:3.2,repeat:-1,yoyo:true,ease:"sine.inOut"});
+  gsap.to(".orbit",{rotate:3,transformOrigin:"50% 50%",duration:5,repeat:-1,yoyo:true,ease:"sine.inOut"});
 
   if (window.ScrollTrigger) {
     gsap.to(".scroll-progress",{scaleX:1,ease:"none",
@@ -601,7 +714,7 @@ footer{margin-top:64px;background:rgba(255,255,255,.42);border-top:1px solid var
       scrollTrigger:{trigger:document.body,start:"top top",end:"bottom bottom",scrub:1.2}});
     gsap.to(".ring",{y:-150,ease:"none",
       scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:1}});
-    gsap.to(".hero h1",{y:-34,opacity:.32,ease:"none",
+    gsap.to(".hero-copy",{y:-28,opacity:.55,ease:"none",
       scrollTrigger:{trigger:".hero",start:"top top",end:"bottom 18%",scrub:true}});
     gsap.to(".stats",{y:-18,ease:"none",
       scrollTrigger:{trigger:".hero",start:"center top",end:"bottom top",scrub:true}});
